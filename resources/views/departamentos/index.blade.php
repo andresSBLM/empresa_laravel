@@ -4,6 +4,7 @@
             <tr>
                 <th>Código</th>
                 <th>Denominación</th>
+                <th colspan="2">Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -17,6 +18,9 @@
                         @method('DELETE')
                         <button type="submit">Eliminar</button>
                     </form>
+                </td>
+                <td>
+                    <a href="/departamentos/{{ $departamento->id }}/edit">Editar</a>
                 </td>
             </tr>
             @endforeach

@@ -27,7 +27,7 @@ Route::get('/misaludo/{nombre}/{apellidos}', function ($nombre, $apellidos = '')
 });
 
 Route::get('/departamentos', function() {
-    $departamentos = DB::select('SELECT * FROM departamentos');
+    $departamentos = DB::select('SELECT * FROM departamentos ORDER BY codigo');
     return view('departamentos.index', [
         'departamentos' => $departamentos
     ]);
@@ -53,5 +53,29 @@ Route::post('departamentos', function() {
 
 Route::delete('/departamentos/{id}', function($id) {
     DB::delete('DELETE FROM departamentos WHERE id = ?', [$id]);
+    return redirect('/departamentos');
+});
+
+Route::get('/departamentos/{id}/edit', function($id) {
+    $departamentos = DB::select('SELECT * FROM departamentos WHERE id = ?', [$id] );
+    if (count($departamentos) === 0) {
+        abort(404);
+    }
+    $departamento = $departamentos[0];
+    return view('departamentos.edit', [
+        'departamento' => $departamento
+    ]);
+});
+
+Route::put('/departamentos/{id}', function($id) {
+    $codigo = request('codigo');
+    $denominacion = request('denominacion');
+
+    DB::update('UPDATE departamentos SET codigo = ?, denominacion = ? WHERE id = ?', [
+        $codigo,
+        $denominacion,
+        $id
+    ]);
+
     return redirect('/departamentos');
 });
