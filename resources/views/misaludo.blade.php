@@ -1,1 +1,1 @@
-Holaaaaaaaaaaa{{ $nombre}} {{ $apellidos}}
+Holaaaaaaa {{ $nombre }} {{ $apellidos }}
