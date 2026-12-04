@@ -1,4 +1,4 @@
-<x-layouts.app titulo="Listado de departamentos">
+<x-layouts.app titulo="Listado de departamentos" cabecera="Otra cosa">
     <table>
         <thead>
             <th>Código</th>
@@ -24,4 +24,5 @@
             @endforeach
         </tbody>
     </table>
+    <a href="/departamentos/create">Crear nuevo departamento</a>
 </x-layouts.app>

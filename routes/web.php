@@ -82,3 +82,13 @@ Route::put('/departamentos/{id}', function ($id) {
 
     return redirect('/departamentos');
 });
+
+Route::get('/empleados', function () {
+    $empleados = DB::select('SELECT empleados.*, codigo, denominacion
+                               FROM empleados JOIN departamentos
+                                 ON empleados.departamento_id = departamentos.id
+                           ORDER BY numero');
+    return view('empleados.index', [
+        'empleados' => $empleados,
+    ]);
+});
