@@ -1,6 +1,7 @@
 <x-layouts.app titulo="Crear departamento">
     @if ($errors->any())
-        <div class="error">
+        <div>
+            <p>Se han producido errores en el formulario:</p>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -8,18 +9,20 @@
             </ul>
         </div>
     @endif
-    <form action="/departamentos" method="post">
+    <form action="{{ route('departamentos.store') }}" method="post">
         @csrf
         <label for="codigo">Código</label>
-        <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}"><br>
+        <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}">
         @error('codigo')
-            <p class="error">{{ $message }}</p><br>
+            <p>{{ $message }}</p>
         @enderror
+        <br>
         <label for="denominacion">Denominación</label>
-        <input type="text" name="denominacion" id="denominacion" value="{{ old('denominacion') }}"><br>
+        <input type="text" name="denominacion" id="denominacion" value="{{ old('denominacion') }}">
         @error('denominacion')
-            <p class="error">{{ $message }}</p><br>
+            <p>{{ $message }}</p>
         @enderror
+        <br>
         <button type="submit">Crear departamento</button>
     </form>
 </x-layouts.app>

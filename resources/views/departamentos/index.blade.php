@@ -11,18 +11,18 @@
                     <td>{{ $departamento->codigo }}</td>
                     <td>{{ $departamento->denominacion }}</td>
                     <td>
-                        <form action="/departamentos/{{ $departamento->id }}" method="post">
+                        <form action="{{ route('departamentos.destroy', $departamento->id) }}" method="post">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Eliminar</button>
                         </form>
                     </td>
                     <td>
-                        <a href="/departamentos/{{ $departamento->id }}/edit">Editar</a>
+                        <a href="{{ route('departamentos.edit', $departamento->id) }}">Editar</a>
                     </td>
                 </tr>
             @endforeach
         </tbody>
     </table>
-    <a href="/departamentos/create">Crear nuevo departamento</a>
+    <a href="{{ route('departamentos.create') }}">Crear nuevo departamento</a>
 </x-layouts.app>
