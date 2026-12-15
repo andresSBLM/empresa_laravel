@@ -28,26 +28,29 @@ Route::get('/misaludo/{nombre}/{apellidos?}', function ($nombre, $apellidos = 'L
     ]);
 });
 
-Route::get('/departamentos', [DepartamentoController::class, 'index'])
-    ->name('departamentos.index');
-
-Route::get('/departamentos/create', [DepartamentoController::class, 'create'])
-    ->name('departamentos.create');
-
-Route::post('/departamentos', [DepartamentoController::class, 'store'])
-    ->name('departamentos.store');
-
-Route::delete('/departamentos/{id}', [DepartamentoController::class, 'destroy'])
-    ->name('departamentos.destroy');
-
-Route::get('/departamentos/{id}/edit', [DepartamentoController::class, 'edit'])
-    ->name('departamentos.edit');
-
-Route::put('/departamentos/{id}', [DepartamentoController::class, 'update'])
-    ->name('departamentos.update');
 
 
 
+Route::resource('departamentos', DepartamentoController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+
+// Route::get('/departamentos', [DepartamentoController::class, 'index'])
+//     ->name('departamentos.index');
+
+// Route::get('/departamentos/create', [DepartamentoController::class, 'create'])
+//     ->name('departamentos.create');
+
+// Route::post('/departamentos', [DepartamentoController::class, 'store'])
+//     ->name('departamentos.store');
+
+// Route::delete('/departamentos/{id}', [DepartamentoController::class, 'destroy'])
+//     ->name('departamentos.destroy');
+
+// Route::get('/departamentos/{id}/edit', [DepartamentoController::class, 'edit'])
+//     ->name('departamentos.edit');
+
+// Route::put('/departamentos/{id}', [DepartamentoController::class, 'update'])
+//     ->name('departamentos.update');
 
 
 

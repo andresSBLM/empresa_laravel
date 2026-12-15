@@ -42,6 +42,7 @@ class DepartamentoController extends Controller
             $validated['denominacion'],
         ]);
 
+        session()->flash('success', 'Departamento creado correctamente.');
         return redirect()->route('departamentos.index');
     }
 
