@@ -11,18 +11,23 @@
     @endif
     <form action="{{ route('departamentos.store') }}" method="post">
         @csrf
-        <label for="codigo">Código</label>
-        <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}">
+        <label class="floating-label " for="codigo">
+            <span class="label">Código</span>
+            <input class="input w-24" type="text" name="codigo" id="codigo" value="{{ old('codigo') }}">
+        </label>
         @error('codigo')
             <p>{{ $message }}</p>
         @enderror
         <br>
-        <label for="denominacion">Denominación</label>
-        <input type="text" name="denominacion" id="denominacion" value="{{ old('denominacion') }}">
+        <label class="floating-label" for="denominacion">
+            <span class="label">Denominación</span>
+            <input class="input" type="text" name="denominacion" id="denominacion" value="{{ old('denominacion') }}">
+        </label>
         @error('denominacion')
             <p>{{ $message }}</p>
         @enderror
         <br>
-        <button type="submit">Crear departamento</button>
+        <button class="btn bt-sm btn-primary" type="submit">Crear departamento</button>
+        <a  class="btn btn-sm btn-secondary" href="{{ route('departamentos.index') }}">Volver</a>
     </form>
 </x-layouts.app>

@@ -51,7 +51,12 @@ class DepartamentoController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $departamentos = DB::select('SELECT * FROM departamentos WHERE id = ?', [$id]);
+        abort_if(count($departamentos) === 0, 404);
+        $departamento = $departamentos[0];
+        return view('departamentos.show', [
+            'departamento' => $departamento,
+        ]);
     }
 
     /**

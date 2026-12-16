@@ -32,7 +32,7 @@ Route::get('/misaludo/{nombre}/{apellidos?}', function ($nombre, $apellidos = 'L
 
 
 Route::resource('departamentos', DepartamentoController::class)
-    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy', 'show']);
 
 // Route::get('/departamentos', [DepartamentoController::class, 'index'])
 //     ->name('departamentos.index');
